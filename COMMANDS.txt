@@ -1,0 +1,15 @@
+mongosh
+show dbs
+use collegeDB
+db.students.insertOne({ rollNo: 101, name: "Ananya", course: "MCA", semester: 4 })
+show collections
+db.students.insertMany([
+  { rollNo: 102, name: "Rahul", course: "MCA", semester: 4 },
+  { rollNo: 103, name: "Meera", course: "MCA", semester: 4 }
+])
+db.students.find()
+db.students.find({ course: "MCA" })
+db.students.updateOne({ rollNo: 101 }, { $set: { semester: 5 } })
+db.students.deleteOne({ rollNo: 103 })
+db.students.countDocuments()
+
